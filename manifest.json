@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "小红书数据提取器",
+  "version": "1.0.0",
+  "description": "自动提取小红书文章详情至侧边栏，支持下载 CSV 并同步到飞书多维表格。",
+  "permissions": [
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://*.xiaohongshu.com/*",
+    "https://*.feishu.cn/*",
+    "https://*.larksuite.com/*"
+  ],
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.xiaohongshu.com/*"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "小红书数据提取器"
+  }
+}

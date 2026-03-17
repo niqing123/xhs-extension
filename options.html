@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>小红书数据提取器 - 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <line x1="10" y1="14" x2="21" y2="3"></line>
+      </svg>
+      <h1>小红书数据提取 - 参数设置</h1>
+    </div>
+
+    <div class="section">
+      <h2>飞书多维表格（Bitable）配置</h2>
+      <p class="desc">请填入您的飞书企业自建应用凭据，以启用直接同步至多维表格的功能。</p>
+
+      <div class="form-group">
+        <label for="appId">App ID (企业自建应用 App ID)</label>
+        <input type="text" id="appId" class="input" placeholder="cli_a4xxxxxxxxxxxx" />
+      </div>
+
+      <div class="form-group">
+        <label for="appSecret">App Secret (应用密钥)</label>
+        <input type="password" id="appSecret" class="input" placeholder="输入应用的 App Secret" />
+      </div>
+
+      <div class="form-group">
+        <label for="appToken">Bitable App Token (多维表格的字母串 Token)</label>
+        <input type="text" id="appToken" class="input" placeholder="bascnxxxx..." />
+        <small>可以在多维表格的 URL 中找到: https://.../base/<b>[AppToken]</b>?table=...</small>
+      </div>
+
+      <div class="form-group">
+        <label for="tableId">Table ID (数据表 ID)</label>
+        <input type="text" id="tableId" class="input" placeholder="tblxxxx..." />
+        <small>可以在多维表格的 URL 尾部找到: ...?table=<b>[TableId]</b></small>
+      </div>
+
+      <div class="form-group">
+        <label>必需的表格字段</label>
+        <div class="field-info">
+          请确保您的多维表格中包含完全相同的列名：
+          <ul>
+            <li><code>标题</code> （单行文本）</li>
+            <li><code>链接</code> （超链接）</li>
+            <li><code>点赞</code> （数字）</li>
+            <li><code>收藏</code> （数字）</li>
+            <li><code>评论</code> （数字）</li>
+            <li><code>封面</code> （文本或超链接）</li>
+            <li><code>正文</code> （多行文本）</li>
+          </ul>
+        </div>
+      </div>
+
+      <button id="saveBtn" class="btn-primary">保存设置</button>
+      <div id="status" class="toast"></div>
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+
+</html>
